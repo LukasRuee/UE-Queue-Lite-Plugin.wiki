@@ -6,6 +6,8 @@ The plugin provides **Blueprint-accessible queue objects** that behave like Unre
 Each wrapper class exposes methods to enqueue, dequeue, clear, and inspect elements.
 
 ```
+Do things
+[... truncated ...]
 function test() {
   console.log("Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_114" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/Player/Blueprints/BP_ShooterCharacter.BP_ShooterCharacter:EventGraph.K2Node_CallFunction_114'"
    FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetSystemLibrary'",MemberName="PrintString")
@@ -322,6 +324,7 @@ Begin Object Class=/Script/UnrealEd.EdGraphNode_Comment Name="EdGraphNode_Commen
 End Object
 ");
 }
+[... truncated ...]
 ```
 ---
 
