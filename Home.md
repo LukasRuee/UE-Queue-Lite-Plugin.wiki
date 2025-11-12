@@ -42,29 +42,6 @@ You can use either the **source version** or the **prebuilt plugin**.
 
 ---
 
-## Usage in C++
-
-```cpp
-#include "TArrayQueue.h"
-
-void Example()
-{
- TArrayQueue<int32> Queue;
-
- Queue.Enqueue(10);
- Queue.Enqueue(20);
- Queue.Enqueue(30);
-
- int32 Value;
- if (Queue.Dequeue(Value))
- {
-     UE_LOG(LogTemp, Log, TEXT("Dequeued: %d"), Value);
- }
-
- UE_LOG(LogTemp, Log, TEXT("Remaining elements: %d"), Queue.Num());
-}
-```
-
 ## Usage in Blueprints
 Each supported type has its own Blueprint wrapper class:
 - U**Int**QueueObject
@@ -86,6 +63,12 @@ Blueprint nodes include:
 
 These queues **DO NOT** automatically initialize when used in Blueprints.\
 You have to construct them using the **Construct Object from Class**
+
+For more info, visit the [Blueprint Usage Guide](https://github.com/LukasRuee/UE-Queue-Lite-Plugin/wiki/Blueprint-Usage).
+
+## Usage in C++
+
+For detailed C++ usage, examples, and best practices, see the [C++ Usage Guide](https://github.com/LukasRuee/UE-Queue-Lite-Plugin/wiki/C++-Usage).
 
 ## API Reference
 
