@@ -5,6 +5,31 @@ This page explains how to use the **QueueLite** plugin in native Unreal C++ code
 The plugin provides the `TArrayQueue<T>` template — a simple, circular-buffer-based queue with `O(1)` enqueue and dequeue operations.  
 It behaves similarly to `TQueue`, but supports random access and iteration with range-based `for` loops.
 
+The Queue supports in Blueprint those functions:
+| **Name**| **Function**|
+| -------------------------------------------------------- |----------------------------------- |
+| `TArrayQueue()` | Default constructor. Initializes an empty queue.                                            |
+| `TArrayQueue(int32 InitialCapacity, int32 InGrowthSize)` | Constructs a queue with reserved capacity and growth size.                                  
+| `~TArrayQueue()`                                         | Destructor. Calls `Empty()` to free memory.                                                 
+| `Empty()`                                                | Removes all elements and releases allocated memory.                                         
+| `Enqueue(const ElementType& Item)`                       | Adds an element to the back (tail) of the queue. Amortized O(1).                            
+| `Dequeue(ElementType& OutItem)`                          | Removes and outputs the element at the front (head). O(1). Returns `false` if empty.        
+| `PopLast(ElementType& OutItem)`                          | Removes and outputs the element at the back (tail). O(1). Returns `false` if empty.         
+| `Append(TArrayQueue&& Other)`                            | Moves all elements from another queue into this one. Efficiently merges queues.             
+| `ToArray() const`                                        | Returns all elements as a `TArray<ElementType>`, in logical order.                          
+| `Clear()`                                                | Clears all elements but keeps the allocated memory for reuse.                               
+| `IsEmpty() const`                                        | Returns `true` if the queue is empty.                                                       
+| `Num() const`                                            | Returns the number of elements currently in the queue.                                      
+| `Front() const`                                          | Returns a const reference to the front element. Crashes if empty.                           
+| `Back() const`                                           | Returns a const reference to the last element. Crashes if empty.                            
+| `PeekFront(ElementType& OutItem) const`                  | Copies the front element to `OutItem` without removing it. Returns `false` if empty.        
+| `PeekBack(ElementType& OutItem) const`                   | Copies the last element to `OutItem` without removing it. Returns `false` if empty.         
+| `Swap(TArrayQueue& Other)`                               | Swaps contents with another `TArrayQueue`. O(1).                                            
+| `begin() const`                                          | Returns an iterator to the first (front) element for range-based `for` loops.               
+| `end() const`                                            | Returns an iterator past the last (back) element for range-based `for` loops.               
+| `InternalIndex(int32 Index) const`                       | Converts a logical index to its physical index in the circular buffer. Used internally.     
+| `Grow()`                                                 | Expands the underlying array and reorders elements to maintain continuity. Used internally.
+
 ---
 
 ## 1. Including the Header
