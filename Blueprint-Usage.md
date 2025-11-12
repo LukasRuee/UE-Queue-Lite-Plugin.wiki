@@ -10,6 +10,20 @@ You can copy the full Blueprint export here:
 [ExampleNumberQueue.txt](https://github.com/user-attachments/files/23494364/ExampleNumberQueue.txt)
 This will download a .txt file with a BP code snippet. Copy all of it and just paste it inside youre Blueprint.
 
+The Queue supports in Blueprint those functions:
+| **Name**    | **Function**                                                              |
+| ----------- | ------------------------------------------------------------------------- |
+| `Enqueue`   | Adds a new value to the back of the queue.                   |
+| `Dequeue`   | Removes and returns the first (front) value in the queue.    |
+| `PopLast`   | Removes and returns the last (back) value in the queue.      |
+| `ToArray`   | Returns all elements in the queue as a `TArray`.              |
+| `Clear`     | Clears the queue but keeps allocated memory (similar to `TArray::Reset`). |
+| `Empty`     | Empties the queue and frees allocated memory.                             |
+| `Num`       | Returns the number of elements currently in the queue.                    |
+| `IsEmpty`   | Returns `true` if the queue has no elements.                              |
+| `PeekFront` | Gets (without removing) the front element of the queue.                   |
+| `PeekBack`  | Gets (without removing) the last element of the queue.                    |
+
 ---
 
 ## 1. Creating a Queue Variable
@@ -116,8 +130,6 @@ Example setup for managing actors in a gameplay system:
 3. Enqueue
 4. Dequeue
 
-[ExampleBP_Number.png]
-
 ## 8. Using With Classes (TSubclassOf<AActor>)
 
 When using the **Class Queue Object**, you can enqueue **Blueprint classes** or **native actor subclasses**.
@@ -126,8 +138,6 @@ Example:
 - Create variable: `Class Queue Object`
 - Enqueue node: input type is `Actor Class Reference`
 - Use `Spawn Actor From Class` node with the dequeued result.
-
-[ExampleBP_Classes.png]
 
 ## 9. Notes and Best Practices
 
