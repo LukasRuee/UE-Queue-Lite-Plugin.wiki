@@ -145,7 +145,13 @@ Resetting one queue while preserving another’s data.
 > Important Notes:\
 Only the internal storage is swapped, so all references, iterators, or pointers to the original queues remain valid but point to the swapped contents.
 
-## 8. Example Integration in a Gameplay System
+## 8. Notes & Best Practices
+Not thread-safe, use only on the game thread.\
+Copy vs reference: Enqueue copies elements; for large structs, consider pointers.\
+Memory behavior: Capacity doubles automatically when full; Clear() keeps allocated space.\
+Empty state: After the last element is removed, the head index resets to 0.
+
+## 9. Example Integration in a Gameplay System
 
 This example demonstrates how you can use a `TArrayQueue` to manage a **spawn queue** for enemies.  
 It shows enqueueing multiple enemies and spawning them over time in the `Tick` function.
@@ -187,10 +193,3 @@ void AEnemySpawner::Tick(float DeltaTime)
     }
 }
 ```
-
-
-## 9. Notes & Best Practices
-Not thread-safe, use only on the game thread.\
-Copy vs reference: Enqueue copies elements; for large structs, consider pointers.\
-Memory behavior: Capacity doubles automatically when full; Clear() keeps allocated space.\
-Empty state: After the last element is removed, the head index resets to 0.
