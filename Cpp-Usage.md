@@ -13,9 +13,11 @@ Add the following include in any `.cpp` or `.h` file that needs to use the queue
 
 ```cpp
 #include "TArrayQueue.h"
+```
+
 If you’re using it from another module, make sure your module’s .Build.cs file\
 lists QueueLite under PublicDependencyModuleNames:
-
+```cpp
 PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "QueueLite" });
 ```
 
