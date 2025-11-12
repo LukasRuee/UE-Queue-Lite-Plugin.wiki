@@ -9,6 +9,7 @@ Each wrapper class exposes methods to enqueue, dequeue, clear, and inspect eleme
 You can copy the full Blueprint export here:
 [ExampleNumberQueue.txt](https://github.com/user-attachments/files/23494364/ExampleNumberQueue.txt)
 This will download a .txt file with a BP code snippet. Copy all of it and just paste it inside youre Blueprint.
+
 ---
 
 ## 1. Creating a Queue Variable
