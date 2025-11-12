@@ -33,7 +33,6 @@ This will download a .txt file with a BP code snippet. Copy all of it and just p
 4. Compile the Blueprint.\
 The queue **Does Not** automatically initializes itself — you need to “Construct Object” manually.
 [QueueConstruction.png]
----
 
 ## 2. Adding Elements (Enqueue)
 
@@ -53,8 +52,6 @@ IntQueue.Enqueue(15)
 Resulting logical order:
 Front → [5, 10, 15] → Back
 
----
-
 ## 3. Removing Elements (Dequeue)
 
 Use the **Dequeue** node to remove and retrieve the front element.
@@ -72,8 +69,6 @@ Before: [5, 10, 15]
 After: [10, 15]
 OutItem = 5
 
----
-
 ## 4. Peeking Without Removing
 
 Use **Peek Front** or **Peek Back** if you want to inspect an element without removing it.
@@ -87,8 +82,6 @@ Both nodes return a **Boolean** (success) and an **Out Item** value.
 
 This is useful for checking what’s next to process without modifying the queue state.
 
----
-
 ## 5. Removing the Last Element (Pop Last)
 
 Unlike Dequeue, which removes from the *front*,  
@@ -98,8 +91,6 @@ Example:
 Before: [10, 15, 20]
 Pop Last → OutItem = 20
 After: [10, 15]
-
----
 
 ## 6. Checking Queue State
 
@@ -114,8 +105,6 @@ After: [10, 15]
 > use `Clear` if you just refill circa the same amount again\
 > use `Empty()` if you want to clear, but the size will be smaller
 
----
-
 ## 7. Typical Blueprint Workflow Example
 
 Example setup for managing actors in a gameplay system:
@@ -129,8 +118,6 @@ Example setup for managing actors in a gameplay system:
 
 [ExampleBP_Number.png]
 
----
-
 ## 8. Using With Classes (TSubclassOf<AActor>)
 
 When using the **Class Queue Object**, you can enqueue **Blueprint classes** or **native actor subclasses**.
@@ -141,15 +128,12 @@ Example:
 - Use `Spawn Actor From Class` node with the dequeued result.
 
 [ExampleBP_Classes.png]
----
 
 ## 9. Notes and Best Practices
 
 - Queues are not thread-safe; use only in the game thread.
 - Avoid enqueuing destroyed or invalid `AActor` references.
 - When the owning Blueprint is destroyed, its queue objects are cleaned up automatically.
-
----
 
 ## 10. Example Use Cases
 
@@ -158,8 +142,6 @@ Example:
 - Managing spawn orders.
 - Queuing up audio or visual effects.
 - Processing event pipelines or network messages in order.
-
----
 
 This covers full runtime usage.  
 For more advanced integration (like exposing queue data in C++ or creating type-specific utility nodes), refer to the C++ API documentation.
