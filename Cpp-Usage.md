@@ -6,31 +6,57 @@ The plugin provides the `TArrayQueue<T>` template — a simple, circular-buffer-
 It behaves similarly to `TQueue`, but supports random access and iteration with range-based `for` loops.
 
 The Queue supports in Blueprint those functions:
-| **Name**                                                 | **Function**                                                                                |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------- 
-| `TArrayQueue()`                                          | Default constructor. Initializes an empty queue.                                            
-| `TArrayQueue(int32 InitialCapacity, int32 InGrowthSize)` | Constructs a queue with reserved capacity and growth size.                                  
-| `~TArrayQueue()`                                         | Destructor. Calls `Empty()` to free memory.                                                 
-| `Empty()`                                                | Removes all elements and releases allocated memory.                                         
-| `Enqueue(const ElementType& Item)`                       | Adds an element to the back (tail) of the queue. Amortized O(1).                            
-| `Dequeue(ElementType& OutItem)`                          | Removes and outputs the element at the front (head). O(1). Returns `false` if empty.        
-| `PopLast(ElementType& OutItem)`                          | Removes and outputs the element at the back (tail). O(1). Returns `false` if empty.         
-| `Append(TArrayQueue&& Other)`                            | Moves all elements from another queue into this one. Efficiently merges queues.             
-| `ToArray() const`                                        | Returns all elements as a `TArray<ElementType>`, in logical order.                          
-| `Clear()`                                                | Clears all elements but keeps the allocated memory for reuse.                               
-| `IsEmpty() const`                                        | Returns `true` if the queue is empty.                                                       
-| `Num() const`                                            | Returns the number of elements currently in the queue.                                      
-| `Capacity() const`                                       | Returns the number of allocated slots in the underlying array (queue capacity).             
-| `SetGrowthSize(int32 InGrowthSize)`                      | Sets the queue’s growth size, with a minimum of 1.                                          
-| `Front() const`                                          | Returns a const reference to the front element. Crashes if empty.                           
-| `Back() const`                                           | Returns a const reference to the last element. Crashes if empty.                            
-| `PeekFront(ElementType& OutItem) const`                  | Copies the front element to `OutItem` without removing it. Returns `false` if empty.        
-| `PeekBack(ElementType& OutItem) const`                   | Copies the last element to `OutItem` without removing it. Returns `false` if empty.         
-| `Swap(TArrayQueue& Other)`                               | Swaps contents with another `TArrayQueue`. O(1).                                            
-| `begin() const`                                          | Returns an iterator to the first (front) element for range-based `for` loops.               
-| `end() const`                                            | Returns an iterator past the last (back) element for range-based `for` loops.               
-| `InternalIndex(int32 Index) const`                       | Converts a logical index to its physical index in the circular buffer. Used internally.     
-| `Grow()`                                                 | Expands the underlying array and reorders elements to maintain continuity. Used internally. 
+
+
+### 1. Constructors & Destructors
+
+| **Signature** | **Function** |
+|---------------|--------------|
+| `TArrayQueue()` | Default constructor. |
+| `TArrayQueue(int32 InitialCapacity, int32 InGrowthSize)` | Constructs with initial capacity and growth size (minimum growth = 1). |
+| `~TArrayQueue()` | Destructor; calls `Empty()`. |
+
+### 2. Capacity & Status
+
+| **Signature** | **Function** |
+|---------------|--------------|
+| `int32 Num() const` | Returns the number of elements currently in the queue. |
+| `int32 Capacity() const` | Returns the number of allocated slots in the underlying array. |
+| `bool IsEmpty() const` | Returns `true` if the queue has no elements. |
+| `void SetGrowthSize(int32 InGrowthSize)` | Sets the queue’s growth size (minimum = 1). |
+
+### 3. Modification (Add/Remove/Move)
+
+| **Signature** | **Function** | **Performance** |
+|---------------|--------------|----------------|
+| `void Empty()` | Clears all elements and frees underlying memory. | O(n) for destructor of elements |
+| `void Clear()` | Clears all elements but keeps allocated memory. | O(1) |
+| `void Enqueue(const ElementType& Item)` | Adds element to back. | O(1) amortized |
+| `bool Dequeue(ElementType& OutItem)` | Removes front element and outputs it. Returns `false` if empty. | O(1) |
+| `bool PopOut(ElementType& OutItem, int32& OutLogicalIndex)` | Removes last element, outputs it + logical index. Returns `false` if empty. | O(1) |
+| `bool Pop()` | Removes last element without output. Returns `false` if empty. | O(1) |
+| `int32 GetIndexOfElement(const ElementType& Value)` | Returns logical index of value, or `INDEX_NONE` if not found. | O(n) |
+| `bool OverwriteInQueue(int32 TargetIndex, const ElementType& NewValue)` | Overwrites element at `TargetIndex`. Returns `false` if invalid. | O(1) |
+| `void Append(TArrayQueue&& Other)` | Moves elements from another queue and clears `Other`. | O(n) (but avoids unnecessary copies) |
+| `void Swap(TArrayQueue& Other)` | Swaps contents with another queue. | O(1) |
+
+### 4. Access / Peek
+
+| **Signature** | **Function** | **Performance** |
+|---------------|--------------|----------------|
+| `const ElementType& Front() const` | Returns reference to front element. Check fails if empty. | O(1) |
+| `const ElementType& Back() const` | Returns reference to back element. Check fails if empty. | O(1) |
+| `bool PeekFront(ElementType& OutItem) const` | Copies front element without removing. Returns false if empty. | O(1) |
+| `bool PeekBack(ElementType& OutItem) const` | Copies back element without removing. Returns false if empty. | O(1) |
+| `bool PeekAt(ElementType& OutItem, int32 Index) const` | Copies element at `Index` without removing. Returns false if invalid index. | O(1) |
+| `TArray<ElementType> ToArray() const` | Returns all elements as a `TArray` in logical order. | O(n) |
+
+### 5. Iterators
+
+| **Signature** | **Function** |
+|---------------|--------------|
+| `auto begin() const` | Returns an iterator for range-based for loops (handles wrap-around). |
+| `auto end() const` | Returns end iterator for range-based loops. |
 
 ---
 
