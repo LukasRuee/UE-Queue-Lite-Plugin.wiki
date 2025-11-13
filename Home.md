@@ -74,7 +74,7 @@ For more info, visit the [Blueprint Usage Guide](https://github.com/LukasRuee/UE
 
 ## Usage in C++
 
-For detailed C++ usage, examples, and best practices, see the [C++ Usage Guide](https://github.com/LukasRuee/UE-Queue-Lite-Plugin/wiki/C++-Usage).
+For detailed C++ usage, examples, and best practices, see the [C++ Usage Guide](https://github.com/LukasRuee/UE-Queue-Lite-Plugin/wiki/Cpp-Usage).
 
 ## API Reference
 
