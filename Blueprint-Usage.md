@@ -11,21 +11,25 @@ You can copy the full Blueprint export here:
 This will download a .txt file with a BP code snippet. Copy all of it and just paste it inside youre Blueprint.
 
 The Queue supports in Blueprint those functions:
-| **Name**                                                          | **Function**                                                                              |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `Initialize(int32 InitialCapacity = 32, int32 InGrowthSize = 32)` | Initializes the queue with a custom initial capacity and growth size. Minimum value is 1. |
-| `SetGrowthSize(int32 InGrowthSize = 32)`                          | Sets the queue’s growth size. Minimum value is 1.                                         
-| `Enqueue(T Value)`                                            | Adds a value to the back of the queue.                                                    
-| `Dequeue(T& OutValue)`                                        | Removes and outputs the front value. Returns `false` if queue is empty.                   
-| `PopLast(T& OutValue)`                                        | Removes and outputs the last value. Returns `false` if queue is empty.                    
-| `ToArray() const`                                                 | Returns all values as a `TArray<int32>` in logical order.                                 
-| `Clear()`                                                         | Clears all elements but keeps allocated memory.                                           
-| `Empty()`                                                         | Clears all elements and frees underlying memory.                                          
-| `Num() const`                                                     | Returns the number of elements currently in the queue.                                    
-| `Capacity() const`                                                | Returns the number of allocated slots in the underlying array (queue capacity).           
-| `IsEmpty() const`                                                 | Returns `true` if the queue has no elements.                                              
-| `PeekFront(T& OutValue) const`                                | Copies the front value to `OutValue` without removing it. Returns `false` if empty.       
-| `PeekBack(T& OutValue) const`                                 | Copies the last value to `OutValue` without removing it. Returns `false` if empty.        
+| **Name**                                                          | **Function**                                                                                           |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `Initialize(int32 InitialCapacity = 32, int32 InGrowthSize = 32)` | Initializes the queue with a custom initial capacity and growth size. Minimum value is 1.              |
+| `SetGrowthSize(int32 InGrowthSize = 32)`                          | Sets the queue’s growth size. Minimum value is 1.                                                      |
+| `Enqueue(T Value)`                                                | Adds a value to the back of the queue.                                                                 |
+| `Dequeue(T& OutValue)`                                            | Removes and outputs the front value. Returns `false` if queue is empty.                                |
+| `PopOut(T& OutValue, int32& OutLogicalIndex)`                     | Removes and outputs the last value. Also returns its logical index. Returns `false` if queue is empty. |
+| `Pop()`                                                           | Removes the last element without output. Returns `false` if queue is empty.                            |
+| `GetIndexOfElement(T Value)`                                      | Returns the logical index of the given value in the queue. Returns `INDEX_NONE` if not found.          |
+| `OverwriteInQueue(int32 TargetIndex, T Value)`                    | Overwrites the element at `TargetIndex` with `Value`. Returns `false` if index is invalid.             |
+| `ToArray() const`                                                 | Returns all values as a `TArray<T>` in logical order.                                                  |
+| `Clear()`                                                         | Clears all elements but keeps allocated memory for reuse.                                              |
+| `Empty()`                                                         | Clears all elements and frees underlying memory.                                                       |
+| `Num() const`                                                     | Returns the number of elements currently in the queue.                                                 |
+| `Capacity() const`                                                | Returns the number of allocated slots in the underlying array (queue capacity).                        |
+| `IsEmpty() const`                                                 | Returns `true` if the queue has no elements.                                                           |
+| `PeekFront(T& OutValue) const`                                    | Copies the front value to `OutValue` without removing it. Returns `false` if empty.                    |
+| `PeekBack(T& OutValue) const`                                     | Copies the last value to `OutValue` without removing it. Returns `false` if empty.                     |
+| `PeekAt(T& OutValue, int32 Index) const`                          | Copies the element at `Index` to `OutValue` without removing it. Returns `false` if index is invalid.  |
 
 ---
 
